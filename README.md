@@ -48,8 +48,6 @@ python etl/prep.py          # needs the raw CSV; produces the tables written int
 - Some helper columns came from Python, but each one is documented with its Excel equivalent.
 
 
-## Workbook structure
-
 ## Excel skills shown
 
 COUNTIFS / SUMIFS / AVERAGEIFS · INDEX-MATCH · RANK · PERCENTILE · LARGE · CORREL · SLOPE · SUMPRODUCT · EDATE · IFERROR · named ranges · cohort analysis · Pareto analysis · weighted scoring models · confidence margins · conditional-format heat-maps · combo and scatter charts · reconciliation checks.
