@@ -1,6 +1,6 @@
 # Olist Brazilian E-Commerce – Excel Analysis
 
-A formula-driven Excel project answering business questions on a Brazilian online marketplace
+A formula-driven Excel project answering business questions on a Brazilian online marketplace.
 This project analyses the Olist Brazilian e-commerce dataset: about 113,000 rows covering orders from October 2016 to August 2018. Each row links an order item to its customer, seller, product category, payment details, freight cost, and purchase-to-delivery timestamps.
 
 ## Research questions
