@@ -4,40 +4,42 @@ A formula-driven Excel project answering business questions on a Brazilian onlin
 
 ## Research questions
 
-| S.no. | Sheet | Problem Statement |
-|---|-------|----------|------------------|
-| 1 | `Q1_Retention` | What does retention look like, and why? |
-| 2 | `Q2_Sellers` | What makes some sellers perform better? |
-| 3 | `Q3_Categories` | Which categories drive revenue and complaints? |
-| 4 | `Q4_Geography` | How does geography affect freight and delivery time? |
-| 5 | `Q5_Complaint_Signals` | What do negative reviews say? |
-| 6 | `Q6_Payments` | How do payments and instalments relate to order value? |
-| 7 | `Synthesis` | Produce a coherent insight and suggest ways to improve performance. |
+1. What does retention look like, and why?
+2. What makes some sellers perform better?
+3. Which categories drive revenue and complaints?
+4. How does geography affect freight and delivery time?
+5. What do negative reviews say?
+6. How do payments and instalments relate to order value?
+7. Produce a coherent insight and suggest ways to improve performance.
 
-## Workbook structure
 
-```
-README · Q1…Q6 · Synthesis                  analysis sheets (Approach → Inputs → Tables → Charts → Key findings)
-Data_Dictionary · Cleaning_Log              documentation + live reconciliation checks (all PASS)
-Geo_Ref                                     state coordinates (assumption) + 27×27 haversine distance matrix
-Data_Sellers · Data_Orders · Data_Items     clean data at seller / order / item grain
-```
-
-* Analysis uses **named ranges** (`I_Price`, `O_Seq`, `S_Rev` …) so formulas read like sentences, e.g. `=COUNTIFS(O_Seq,1,O_GenRep,1)`.
-* Blue text on yellow = editable assumption (thresholds, weights, bands). Everything downstream recalculates.
-* Key-finding sentences are themselves formulas, so they update with the inputs.
 
 ## Data preparation
 
-The source CSV is a pre-joined extract that repeats each item once per payment record.
-`etl/prep.py` (uses `etl/etl.py`) removes the duplicates, converts the dates, maps the category names to English, builds the order and seller grains, and writes the derived columns (customer order sequence, cohort month, hand-off breach flag and so on).
-Simple derived columns (delivery days, delay days, distance, month index) are live Excel formulas in the data sheets.
+1. Observations
+- By reviewing the columns for row counts, missing values and date ranges, it was found that there were 113,390 rows, but the file held only about 95,000 orders.
+- The source CSV repeats each item once per payment record.
+- There was no review information.
+- A bill with two payment methods showed the item twice. This would overstate the revenue.
+- There are 6 cancelled orders (7 rows) that still had a "delivered" date.
+
+2. Rectification
+- 4,750 rows with duplicate bills were removed. That left 108,640 item rows.
+- The 6 cancelled orders were removed
+- The final data is 108,633 items, 95,122 orders, 92,075 customers, 2,914 sellers, 73 product categories and 27 states.
+- Converted the dates
+- Mapped the category names to English
+- Built the order and seller grains
+- 
+- Created derived columns (customer order sequence, cohort month, hand-off breach flag and so on). Simple derived columns (delivery days, delay days, distance, month index) are live Excel formulas in the data sheets.
 The `Data_Dictionary` sheet lists the Excel equivalent of every Python-derived column.
 Integrity checks on the `Cleaning_Log` sheet tie totals back across the grains.
 
 ```
 python etl/prep.py          # needs the raw CSV; produces the tables written into the workbook
 ```
+
+## Workbook structure
 
 ## Excel skills shown
 
