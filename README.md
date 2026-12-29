@@ -14,7 +14,7 @@ A formula-driven Excel project answering business questions on a Brazilian onlin
 
 
 
-## Data exploratioon
+## Data exploration
 
 1. Observations on the raw data
 - By reviewing the columns for row counts, missing values and date ranges, it was found that there were 113,390 rows, but the file held only about 95,000 orders.
