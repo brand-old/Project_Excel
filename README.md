@@ -1,23 +1,18 @@
-# Olist Brazilian E-Commerce – End-to-End Excel Analysis
+# Olist Brazilian E-Commerce – Excel Analysis
 
-A formula-driven Excel project answering six business questions on a Brazilian online marketplace
-(108,633 order items · 95,122 orders · 92,075 customers · 2,914 sellers · Oct 2016 – Aug 2018).
+A formula-driven Excel project answering business questions on a Brazilian online marketplace
 
-**Main file:** `Olist_Excel_Analysis.xlsx` (about 37 MB, about 650,000 live formulas, zero formula errors)
+## Research questions
 
-## Research questions and headline answers
-
-| # | Sheet | Question | Headline finding |
+| S.no. | Sheet | Problem Statement |
 |---|-------|----------|------------------|
-| 1 | `Q1_Retention` | What does retention look like, and why? | Only **2.1%** of customers buy again on a later day (3.0% if same-day split baskets are counted). Cohort retention is about 0.5% in month 1 and does not improve in newer cohorts. Repeat customers bring only 5.6% of revenue. Repeat rate varies by first-order category (3.9% fashion bags vs 1.4% electronics). |
-| 2 | `Q2_Sellers` | What makes some sellers perform better? | The top 10% of sellers earn **67%** of revenue. Revenue tracks order volume (r = 0.80) and category breadth, not price or lateness. A seller missing its own shipping deadline makes an item **4.0×** as likely to arrive late. |
-| 3 | `Q3_Categories` | Which categories drive revenue and complaints? | 17 of 73 categories make 80% of revenue. A Service-Risk Index (complaint-exposure proxy) flags office_furniture (index 181) as the worst category. 2 core categories are "fix first". |
-| 4 | `Q4_Geography` | How does geography affect freight and delivery time? | Same-state vs 2,001–3,000 km shipments: freight rises **×2.7** and delivery time from 7.9 to 20.9 days. São Paulo sellers ship 71% of items. Distance explains cost and baseline time but not lateness (r = 0.19). |
-| 5 | `Q5_Complaint_Signals` | What do negative reviews say? | **Review data is not in the supplied file**, so this sheet uses a delivery-failure proxy. 6.8% of orders are late, and the carrier leg explains about 87% of the extra delay. It includes a complaint-theme map marking what is and is not observable. |
-| 6 | `Q6_Payments` | How do payments and instalments relate to order value? | Credit cards are 77% of orders. Instalments scale with basket value (paid-in-full card orders average R$101, 9–10 instalments average R$390). Card orders are 1.15× the value of boleto orders. |
-
-`Synthesis` connects all six answers: a story chain, state-level and category-level correlation matrices, and prioritised actions.
-At state level, late-delivery rate vs repeat rate has r = −0.44, the strongest link to retention in the data.
+| 1 | `Q1_Retention` | What does retention look like, and why? |
+| 2 | `Q2_Sellers` | What makes some sellers perform better? |
+| 3 | `Q3_Categories` | Which categories drive revenue and complaints? |
+| 4 | `Q4_Geography` | How does geography affect freight and delivery time? |
+| 5 | `Q5_Complaint_Signals` | What do negative reviews say? |
+| 6 | `Q6_Payments` | How do payments and instalments relate to order value? |
+| 7 | `Synthesis` | Produce a coherent insight and suggest ways to improve performance. |
 
 ## Workbook structure
 
